@@ -1,1 +1,37 @@
-Dynamic Knapsack Problem: Considering the weights, value, capasity of the knapsack, we can solve it by considering the maximum value which can be obtained from N items
+// Dynamic Knapsack Problem: Considering the weights, value, capasity of the knapsack, we can solve it by considering the maximum value which can be obtained from N items
+
+public class Solution {
+
+    public int solve(int[] A, int[] B, int C) {
+        int n = A.length;
+        int[][] dp = new int[n + 1][C + 1];
+
+        for (int i = 1; i <= n; i++) {
+            int value = A[i - 1];
+            int weight = B[i - 1];
+
+            for (int w = 0; w <= C; w++) {
+                dp[i][w] = dp[i - 1][w];
+
+                if (weight <= w) {
+                    dp[i][w] = Math.max(dp[i][w],
+                                        dp[i - 1][w - weight] + value);
+                }
+            }
+        }
+
+        return dp[n][C];
+    }
+// customising the inputs, Value,weights, Capacity
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+
+        int[] A = {60, 100, 120};   // Values
+        int[] B = {10, 20, 30};     // Weights
+        int C = 50;                 // Capacity
+
+        int result = sol.solve(A, B, C);
+
+        System.out.println("Maximum value = " + result);
+    }
+}
