@@ -1,7 +1,7 @@
 public class Reverse {
-    public int[] reverse(int[] A, int B, int C) {
-        while(B<C){
-            int temp= A[B];
+    public int[] reverse(int[] A, int B, int C) { //declaring the variable
+        while(B<C){    // while loop-applying the comparison
+            int temp= A[B];    //swapping the elment
             A[B]=A[C];
             A[C]=temp;
 
