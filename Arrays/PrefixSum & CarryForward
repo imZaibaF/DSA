@@ -1,4 +1,4 @@
-Prefix Sum Array: it adds the previous value of the array and gives the cumulative added solution.
+Prefix Sum Array: it adds the previous value of the array and gives the cumulative added solution., stores it in a seperate array.
 Eg: arr[]:[1,2,3,4,5]
 arr[i]=1
 arr[i]=1+2 =3
@@ -6,9 +6,20 @@ arr[i]=1+2+3 =6
 arr[i]=1+2+3+4 =10
 arr[i]=1+2+3+4+5 =15
 
-hence, arr[i]= 15.
+hence, arr[i]= 15. //solution
 
 
-code:  for (int i = 0; i < n; i++) {
+code:  for (int i = 0; i < arr.length; i++) {
             prefix[i + 1] = prefix[i] + A[i];
+        }
+
+Carryforward: creates the variable and stored the added value as the iteration moves forward.
+
+code:  int[] arr = {2, 4, 6, 8, 10};
+
+        int sum = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            sum = sum + arr[i];
+            System.out.println(sum);
         }
